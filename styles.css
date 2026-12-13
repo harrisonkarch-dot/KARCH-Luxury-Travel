@@ -5220,3 +5220,5 @@ body.home-page .hero-grid .hero-copy .eyebrow { color: var(--accent-light) !impo
 .hero-panel .panel-card .panel-label { color: #4a2f0c !important; }
 figcaption, .events-disclaimer, .affiliation-bar p { color: #55616a !important; }
 input::placeholder, textarea::placeholder { color: #66757f; opacity: 1; }
+footer { background: #eef3f3; color: #4d6370; }
+footer a { color: #70491b; }
