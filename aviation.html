@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Private Jet Charter Fleet and Travel Alerts | KARCH Luxury Travel</title>
+  <meta name="description" content="Browse every publicly charterable private jet, from light jets to VIP airliners, see which operators fly them, and check live airport conditions with KARCH Luxury Travel.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#fbfaf6">
+  <link rel="canonical" href="https://www.karchluxurytravel.com/aviation.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KARCH Luxury Travel">
+  <meta property="og:title" content="Private Jet Charter | KARCH Luxury Travel">
+  <meta property="og:description" content="Every charterable private jet, the operators who fly them, and live airport conditions.">
+  <meta property="og:url" content="https://www.karchluxurytravel.com/aviation.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="aviation.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="global-toolbar">
+      <a class="toolbar-brand" href="index.html" aria-label="KARCH Luxury Travel home">
+        <span class="brand-mark">K</span>
+        <span class="toolbar-brand-copy">
+          <span class="toolbar-brand-name">KARCH</span>
+          <span class="toolbar-brand-subtitle">Luxury Travel</span>
+        </span>
+      </a>
+      <nav class="toolbar-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="concierge.html">Concierge</a>
+        <a href="partners.html">Partners</a>
+        <a href="events.html">VIP Events</a>
+        <a href="luxury-yachts.html">Yacht Collection</a>
+        <a href="aviation.html" aria-current="page">Private Jets</a>
+        <a href="blog.html">Journal</a>
+        <a href="about.html">About</a>
+      </nav>
+      <a class="toolbar-cta" href="inquire.html">Request a Consultation</a>
+      <details class="toolbar-mobile">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile navigation">
+          <a href="index.html">Home</a>
+        <a href="concierge.html">Concierge</a>
+        <a href="partners.html">Partners</a>
+        <a href="events.html">VIP Events</a>
+        <a href="luxury-yachts.html">Yacht Collection</a>
+        <a href="aviation.html" aria-current="page">Private Jets</a>
+        <a href="blog.html">Journal</a>
+        <a href="about.html">About</a>
+          <a href="inquire.html">Request a Consultation</a>
+        </nav>
+      </details>
+    </header>
+    <div class="site-content">
+      <main class="av">
+        <section class="av-hero">
+          <p class="eyebrow">Private Aviation</p>
+          <h1>Private Jet Charter</h1>
+          <p class="av-lede">Every aircraft available for public charter, from light jets to VIP airliners. Tell Harrison where you are going and he will source the right aircraft and operator.</p>
+          <div class="av-cta">
+            <a class="button primary" href="inquire.html">Request a Charter Quote</a>
+            <a class="button secondary" href="sms:+17322724675">Text Harrison</a>
+          </div>
+        </section>
+
+        <div class="av-tabs" role="tablist" aria-label="Aviation sections">
+          <button role="tab" id="tab-fleet" aria-controls="panel-fleet" aria-selected="true">Charter Fleet</button>
+          <button role="tab" id="tab-alerts" aria-controls="panel-alerts" aria-selected="false">Travel Alerts</button>
+        </div>
+
+        <section id="panel-fleet" role="tabpanel" aria-labelledby="tab-fleet">
+          <div class="av-bar">
+            <div class="av-chips" id="fleetTier" role="group" aria-label="Filter by class"></div>
+            <label class="av-sel">Operator <select id="fleetOp"></select></label>
+          </div>
+          <p class="av-sub" id="fleetDesc"></p>
+          <div class="av-grid" id="fleetGrid" aria-live="polite"></div>
+          <p class="av-foot">Operators shown list the aircraft type in their public fleet as of December 2026. This is not live availability, so every aircraft is confirmed with the operator before you book. Seats, range, and speed are approximate.</p>
+        </section>
+
+        <section id="panel-alerts" role="tabpanel" aria-labelledby="tab-alerts" hidden>
+          <div class="av-bar">
+            <div class="av-chips" id="regionChips" role="group" aria-label="Filter by region"></div>
+          </div>
+          <p class="av-summary" id="alertSummary">Loading live conditions</p>
+          <div class="av-airports" id="airportGrid"></div>
+          <div class="av-cols">
+            <div><h2>Headlines</h2><ul class="av-news" id="newsList"></ul></div>
+            <div><h2>US delay programs</h2><ul class="av-news" id="faaList"></ul></div>
+          </div>
+          <p class="av-foot">Airport status is a simple read of the latest METAR from the <a href="https://aviationweather.gov" target="_blank" rel="noopener noreferrer">NOAA Aviation Weather Center</a>. US programs come from the <a href="https://nasstatus.faa.gov" target="_blank" rel="noopener noreferrer">FAA</a>. Headlines are from Google News. Always check with your carrier or operator for your flight.</p>
+        </section>
+      </main>
+
+      <aside class="av-corner" id="avCorner" aria-label="Top travel news" hidden>
+        <button class="av-corner-head" id="avCornerToggle" aria-expanded="true"><span class="av-dot"></span>Travel news<span class="av-corner-x" aria-hidden="true"></span></button>
+        <div class="av-corner-body">
+          <ul id="cornerList"></ul>
+          <button class="av-link" id="cornerMore">All alerts</button>
+        </div>
+      </aside>
+
+      <dialog id="jetDlg" aria-labelledby="jdName"></dialog>
+      <div class="affiliation-bar">
+      <p>
+        KARCH Luxury Travel is part of <strong>Departure Lounge</strong> and affiliated with
+        <strong>Virtuoso</strong>, the global luxury travel network connecting leading advisors with
+        exceptional hotels, cruise lines, and destination partners worldwide.
+      </p>
+      <p class="affiliation-bar-mark">
+        <span>Part of Departure Lounge</span>
+        <span class="affiliation-sep">&middot;</span>
+        <span>Virtuoso Affiliated</span>
+      </p>
+    </div>
+      <footer class="footer">
+      <div>
+        <p class="brand-name">KARCH Luxury Travel</p>
+        <p class="footer-copy">White-glove journeys, access, and personal travel planning.</p>
+      </div>
+      <div>
+        <p class="footer-copy"><a href="inquire.html">harrison@karchluxurytravelconcierge.com</a></p>
+        <p class="footer-copy"><a href="tel:+17322724675">732-272-4675</a> &middot; <a href="sms:+17322724675">Text</a></p>
+      </div>
+    </footer>
+    </div>
+  </div>
+  <script src="jets-data.js"></script>
+  <script src="aviation.js"></script>
+  <script src="page-transition.js" defer></script>
+</body>
+</html>
