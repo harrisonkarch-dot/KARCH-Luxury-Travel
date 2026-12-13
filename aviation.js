@@ -76,5 +76,10 @@ function loadAlerts(){
   api("faa").then(d => { $("#faaList").innerHTML = d.items.length ? d.items.map(i => `<li><b>${esc(i.airport)}</b> · ${esc(i.kind)}<small>${esc(i.reason||[i.avg&&"Average "+i.avg,i.max&&"Max "+i.max].filter(Boolean).join(", "))}</small></li>`).join("") : "<li>No active FAA delay programs.</li>"; }).catch(() => { $("#faaList").innerHTML = "<li>FAA status is unavailable right now.</li>"; });
 }
 renderFleet();
+api("news").then(d => {
+  const l = d.items.slice(0,3); if (!l.length) return;
+  $("#avHnewsList").innerHTML = l.map(n => `<li><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a></li>`).join("");
+  $("#avHnews").hidden = false;
+}).catch(() => {});
 if (location.hash==="#alerts") tab("alerts");
 })();

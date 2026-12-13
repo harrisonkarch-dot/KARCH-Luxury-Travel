@@ -59,3 +59,16 @@
 .av-news a{color:var(--ink);text-decoration:none}.av-news a:hover{color:var(--brass-deep)}
 .av-news small{display:block;color:var(--muted);font-size:.74rem;margin-top:2px}
 @media(max-width:640px){.av-specs{grid-template-columns:1fr 1fr 1fr}.av-tabs button{padding:14px 12px}}
+/* Mobile: the header carries the news card, so the floating corner card steps aside */
+.av-hnews{display:none}
+@media(max-width:700px){
+  .tn-card{display:none!important}
+  .av-hnews{display:block;margin:26px auto 0;max-width:420px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 12px 34px rgba(72,108,124,.12)}
+  .av-hnews[hidden]{display:none}
+  .av-hnews-t{display:flex;align-items:center;gap:9px;margin:0 0 4px;font:700 .72rem/1 "Manrope",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-deep)}
+  .av-hnews ul{list-style:none;margin:0;padding:0}
+  .av-hnews li{border-top:1px solid var(--line);padding:9px 0;font-size:.84rem;line-height:1.4;margin-top:8px}
+  .av-hnews li:first-child{margin-top:8px}
+  .av-hnews a{color:var(--ink);text-decoration:none}
+  .av-hnews .av-hnews-l{display:inline-block;color:var(--brass-deep);font:600 .8rem "Manrope",sans-serif;padding-top:2px}
+}
