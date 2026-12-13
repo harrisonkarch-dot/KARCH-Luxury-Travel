@@ -20,7 +20,7 @@
 .av-card:hover,.av-card:focus-visible{transform:translateY(-3px);border-color:var(--brass);outline:none}
 .av-card img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#111}
 .av-card div{padding:16px 18px 18px}
-.av-card small{display:block;color:var(--brass-deep);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.av-card small{display:block;color:var(--accent-ink,#70491b);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
 .av-card h3{color:var(--ink);margin:.3em 0 .35em;font-size:1.25rem;font-family:"Bodoni Moda",Georgia,serif;font-weight:500}
 .av-card p{margin:0;color:var(--muted);font-size:.85rem;line-height:1.5}
 .av-card .av-meta{margin-top:10px;color:var(--ink);font-size:.82rem}
