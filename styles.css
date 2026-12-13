@@ -4208,7 +4208,7 @@ footer p,
 .booking-note-fine,
 .events-disclaimer,
 .events-availability {
-  color: #71838b;
+  color: #55666f;
 }
 
 .site-menu summary {
@@ -5094,7 +5094,7 @@ body:not(.home-page) .compact-page-hero {
 .partner-disclaimer p {
   max-width: 100ch;
   margin: 0;
-  color: #71838b;
+  color: #55666f;
   font-size: 12px;
 }
 
@@ -5204,3 +5204,19 @@ body:not(.home-page) .compact-page-hero {
 }
 /* The homepage hero sits on a dark photo, so its eyebrow stays pale */
 body.home-page .hero-grid .hero-copy .eyebrow { color: var(--accent-light) !important; }
+
+/* ---- Text that was nearly invisible on light cards ------------------------
+   Some card headings and paragraphs still used the pale colours from the old
+   dark theme, so they vanished on white cards (Concierge request cards, the
+   featured homepage card, the yacht consultation panel). Everything below is
+   set to the site's ink and muted colours instead. */
+:root { --muted: #4d6370; }
+.request-card h3, .home-path-card h3, .consultation .panel-card h3 { color: var(--ink) !important; }
+.request-card p, .request-note p, .concierge-requests .section-heading p,
+.home-path-card p, .consultation .panel-card p { color: var(--muted) !important; }
+.request-card a:not(.button), .home-path-card a:not(.button), .article-body a:not(.button), .inquire-form label,
+.inquire-form label span, .quiet-text-link { color: var(--accent-ink) !important; }
+.hero-panel .panel-card p:not(.panel-label) { color: var(--ink) !important; }
+.hero-panel .panel-card .panel-label { color: #4a2f0c !important; }
+figcaption, .events-disclaimer, .affiliation-bar p { color: #55616a !important; }
+input::placeholder, textarea::placeholder { color: #66757f; opacity: 1; }
