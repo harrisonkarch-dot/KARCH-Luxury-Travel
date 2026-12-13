@@ -53,7 +53,7 @@ function tab(name){
   if (name==="alerts" && !alertsLoaded) { alertsLoaded = true; loadAlerts(); }
 }
 document.querySelector(".av-tabs").addEventListener("click", e => { const b=e.target.closest("[role=tab]"); if(b) tab(b.id.replace("tab-","")); });
-$("#cornerMore").addEventListener("click", () => { tab("alerts"); $("#panel-alerts").scrollIntoView({behavior:"smooth"}); });
+window.addEventListener("hashchange", () => { if (location.hash==="#alerts") tab("alerts"); });
 
 /* ---------- Live data ---------- */
 const REG = [["all","Worldwide"],["na","North America"],["eu","Europe"],["me","Middle East"],["as","Asia"],["oc","Oceania"],["sa","South America"],["af","Africa"]];
@@ -75,18 +75,6 @@ function loadAlerts(){
   api("news").then(d => { $("#newsList").innerHTML = d.items.length ? d.items.slice(0,8).map(newsLi).join("") : "<li>No headlines right now.</li>"; }).catch(() => { $("#newsList").innerHTML = "<li>Headlines are unavailable right now.</li>"; });
   api("faa").then(d => { $("#faaList").innerHTML = d.items.length ? d.items.map(i => `<li><b>${esc(i.airport)}</b> · ${esc(i.kind)}<small>${esc(i.reason||[i.avg&&"Average "+i.avg,i.max&&"Max "+i.max].filter(Boolean).join(", "))}</small></li>`).join("") : "<li>No active FAA delay programs.</li>"; }).catch(() => { $("#faaList").innerHTML = "<li>FAA status is unavailable right now.</li>"; });
 }
-/* corner widget */
-function corner(){
-  api("news").then(d => {
-    if (!d.items.length) return;
-    $("#cornerList").innerHTML = d.items.slice(0,3).map(n => `<li><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a></li>`).join("");
-    $("#avCorner").hidden = false;
-  }).catch(() => {});
-}
-const c = $("#avCorner");
-if (sessionStorage.getItem("avMin")==="1") c.classList.add("min");
-$("#avCornerToggle").addEventListener("click", () => { const m=c.classList.toggle("min"); $("#avCornerToggle").setAttribute("aria-expanded", !m); sessionStorage.setItem("avMin", m?"1":"0"); });
-
-renderFleet(); corner();
+renderFleet();
 if (location.hash==="#alerts") tab("alerts");
 })();

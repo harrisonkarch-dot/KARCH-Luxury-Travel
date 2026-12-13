@@ -1,0 +1,17 @@
+/* Travel news corner card, shown on every page */
+.tn-card{position:fixed;right:18px;bottom:18px;width:min(320px,calc(100vw - 36px));background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(40,80,100,.25);z-index:900;backdrop-filter:blur(14px)}
+.tn-card[hidden]{display:none}
+.tn-card-head{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:9px;width:100%;padding:12px 16px;cursor:pointer;font:700 .72rem/1 "Manrope",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-deep)}
+.tn-dot{width:8px;height:8px;border-radius:50%;background:#5fae7a;animation:tnp 2s infinite}
+@keyframes tnp{50%{opacity:.35}}
+.tn-card-x{margin-left:auto;width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.tn-card.min .tn-card-x{transform:rotate(-135deg)}
+.tn-card.min .tn-card-body{display:none}
+.tn-card-body{padding:0 16px 14px}
+.tn-card ul{list-style:none;margin:0;padding:0}
+.tn-card li{border-top:1px solid var(--line);padding:9px 0;font-size:.82rem;line-height:1.4}
+.tn-card a{color:var(--ink);text-decoration:none}.tn-card a:hover{color:var(--brass-deep)}
+.tn-card .tn-link{display:inline-block;color:var(--brass-deep);font:600 .78rem "Manrope",sans-serif;padding:8px 0 0;text-decoration:none}.tn-card .tn-link:hover{text-decoration:underline}
+@media(max-width:640px){.tn-card{right:10px;bottom:10px}}
+@media(prefers-reduced-motion:reduce){.tn-dot{animation:none}}
+@media print{.tn-card{display:none}}
