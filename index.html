@@ -14,9 +14,15 @@
   <meta property="og:title" content="Luxury Travel Agency &amp; Personal Travel Advisor | KARCH">
   <meta property="og:description" content="Plan luxury vacations with Harrison Karch. Personal itineraries, preferred hotel benefits, VIP experiences and support before, during and after your trip.">
   <meta property="og:url" content="https://www.karchluxurytravel.com/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://www.karchluxurytravel.com/images/og/index.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Luxury Travel Agency &amp; Personal Travel Advisor | KARCH">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Luxury Travel Agency &amp; Personal Travel Advisor | KARCH">
   <meta name="twitter:description" content="Plan luxury vacations with Harrison Karch. Personal itineraries, preferred hotel benefits, VIP experiences and support before, during and after your trip.">
+  <meta name="twitter:image" content="https://www.karchluxurytravel.com/images/og/index.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,25 +31,48 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "TravelAgency",
-  "@id": "https://www.karchluxurytravel.com/#agency",
-  "name": "KARCH Luxury Travel",
-  "url": "https://www.karchluxurytravel.com/",
-  "description": "Plan luxury vacations with Harrison Karch. Personal itineraries, preferred hotel benefits, VIP experiences and support before, during and after your trip.",
-  "telephone": "+1-732-272-4675",
-  "email": "harrison@karchluxurytravelconcierge.com",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Point Pleasant",
-    "addressRegion": "NJ",
-    "addressCountry": "US"
-  },
-  "areaServed": "Worldwide",
-  "founder": {
-    "@type": "Person",
-    "name": "Harrison Karch",
-    "url": "https://www.karchluxurytravel.com/about.html"
-  }
+  "@graph": [
+    {
+      "@type": "TravelAgency",
+      "@id": "https://www.karchluxurytravel.com/#organization",
+      "name": "KARCH Luxury Travel",
+      "alternateName": "KARCH Luxury Travel Concierge",
+      "url": "https://www.karchluxurytravel.com/",
+      "logo": "https://www.karchluxurytravel.com/favicon.svg",
+      "image": "https://www.karchluxurytravel.com/images/og/index.jpg",
+      "description": "Plan luxury vacations with Harrison Karch. Personal itineraries, preferred hotel benefits, VIP experiences and support before, during and after your trip.",
+      "telephone": "+1-732-272-4675",
+      "email": "harrison@karchluxurytravelconcierge.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Point Pleasant",
+        "addressRegion": "NJ",
+        "addressCountry": "US"
+      },
+      "areaServed": "Worldwide",
+      "priceRange": "$$$$",
+      "sameAs": [
+        "https://www.instagram.com/karchluxurytravel/",
+        "https://www.linkedin.com/in/harrison-karch-161508132"
+      ],
+      "founder": {
+        "@id": "https://www.karchluxurytravel.com/about.html#harrison"
+      },
+      "memberOf": {
+        "@type": "Organization",
+        "name": "Departure Lounge"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.karchluxurytravel.com/#website",
+      "url": "https://www.karchluxurytravel.com/",
+      "name": "KARCH Luxury Travel",
+      "publisher": {
+        "@id": "https://www.karchluxurytravel.com/#organization"
+      }
+    }
+  ]
 }
   </script>
 </head>
@@ -220,6 +249,7 @@
       <div>
         <p class="footer-copy"><a href="inquire.html">harrison@karchluxurytravelconcierge.com</a></p>
         <p class="footer-copy"><a href="tel:+17322724675">732-272-4675</a> &middot; <a href="sms:+17322724675">Text</a></p>
+        <p class="footer-copy"><a href="referral-partners.html">For referral partners</a></p>
       </div>
     </footer>
     </div>
