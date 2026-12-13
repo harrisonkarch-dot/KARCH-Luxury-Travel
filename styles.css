@@ -5189,3 +5189,18 @@ body:not(.home-page) .compact-page-hero {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---- Readable accent text -------------------------------------------------
+   The gold used for small labels was too pale on the light pages (about 2.6:1).
+   Small gold text now uses a deeper bronze on light surfaces and a pale gold on
+   dark photo heroes, both above 4.5:1. */
+:root { --accent-ink: #70491b; --accent-light: #f0dcae; }
+.eyebrow, .panel-label, .blog-meta, .hotel-quick-label, .article-standfirst,
+.affiliation-bar-mark, .affiliation-bar-mark span, .affiliation-sep,
+.testimonial-quote-mark, .partner-category, .partner-expand, .quiet-text-link,
+.brand-subtitle, .toolbar-brand-subtitle, .toolbar-nav a[aria-current="page"],
+.toolbar-mobile nav a[aria-current="page"], .topbar a[aria-current="page"] {
+  color: var(--accent-ink) !important;
+}
+/* The homepage hero sits on a dark photo, so its eyebrow stays pale */
+body.home-page .hero-grid .hero-copy .eyebrow { color: var(--accent-light) !important; }
