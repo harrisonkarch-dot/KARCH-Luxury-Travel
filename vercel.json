@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/testimonials.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/favorite-hotels.html",
       "destination": "/",
       "permanent": true
