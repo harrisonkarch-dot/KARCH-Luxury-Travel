@@ -5334,3 +5334,17 @@ footer a { color: #70491b; }
 @media (max-width: 900px) {
   .stay-grid { grid-template-columns: 1fr; }
 }
+
+/* Golf journal heroes and cards (photo-free gradients until real photography is added) */
+.article-hero-pebble, .blog-visual-pebble {
+  background-image: linear-gradient(160deg, #0f2a33 0%, #1f5161 45%, #6f8f6a 80%, #c6a15b 100%);
+}
+.article-hero-pinehurst, .blog-visual-pinehurst {
+  background-image: linear-gradient(160deg, #13261b 0%, #2f4a2c 45%, #a88b5a 80%, #e3cfa4 100%);
+}
+.article-hero-newzealand, .blog-visual-newzealand {
+  background-image: linear-gradient(160deg, #0c2230 0%, #1d4f5c 40%, #3f7a5c 75%, #d9c48f 100%);
+}
+.article-hero-scotland, .blog-visual-scotland {
+  background-image: linear-gradient(160deg, #1b2226 0%, #3b4a45 45%, #6f7c5a 75%, #c6a15b 100%);
+}
