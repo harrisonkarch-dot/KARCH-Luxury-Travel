@@ -5348,3 +5348,39 @@ footer a { color: #70491b; }
 .article-hero-scotland, .blog-visual-scotland {
   background-image: linear-gradient(160deg, #1b2226 0%, #3b4a45 45%, #6f7c5a 75%, #c6a15b 100%);
 }
+
+/* Article and property pages: light, readable layout (cream page, white cards, dark text).
+   Replaces the old dark-to-light gradient that left dark text on a dark background. */
+.article-page .article-shell,
+.article-page .article-body,
+.article-page .article-sidebar {
+  background: #f8f5ef;
+  border: 1px solid rgba(23, 55, 74, 0.08);
+  box-shadow: none;
+}
+.article-page .article-shell { background: #f3efe7; }
+.article-page .article-body h1 {
+  color: var(--ink);
+  font-size: clamp(32px, 4.4vw, 56px);
+  line-height: 1.08;
+  max-width: 22ch;
+}
+.article-page .article-body h2,
+.article-page .article-body h3,
+.article-page .article-sidebar h3,
+.article-page .signature-detail h2,
+.article-page .hotel-quick-card h3 { color: var(--ink); }
+.article-page .article-body p,
+.article-page .article-body li,
+.article-page .article-sidebar p,
+.article-page .article-sidebar li { color: #3c4f5a; }
+.article-page .signature-detail,
+.article-page .hotel-quick-card {
+  background: #ffffff;
+  border: 1px solid rgba(23, 55, 74, 0.1);
+  box-shadow: 0 10px 28px rgba(23, 55, 74, 0.06);
+}
+.article-page .signature-detail p,
+.article-page .hotel-quick-card p { color: #3c4f5a; }
+.article-page .hotel-quick-label,
+.article-page .article-standfirst { color: var(--brass-deep); }
